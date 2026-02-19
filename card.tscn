@@ -18,3 +18,5 @@ grow_vertical = 2
 mouse_default_cursor_shape = 2
 texture = ExtResource("2_rjlel")
 script = ExtResource("1_kikvd")
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
