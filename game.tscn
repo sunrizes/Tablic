@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://mcgpebso6iyi"]
+
+[ext_resource type="Script" uid="uid://lngg3ef0sx1b" path="res://deck.gd" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://dgyc6nvgaq523" path="res://card.tscn" id="2_e2o6t"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feb5d"]
+bg_color = Color(0.2498945, 0.157341, 0.058007598, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2o6t"]
+bg_color = Color(1.4258735e-06, 0.22544163, 0.022686599, 1)
+
+[node name="game" type="Control" unique_id=917654451]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="deck" type="Node" parent="." unique_id=1311108097 node_paths=PackedStringArray("player_hand")]
+script = ExtResource("1_80nbo")
+card_scene = ExtResource("2_e2o6t")
+player_hand = NodePath("../main_container/gameplay/margin/player_hand")
+
+[node name="main_container" type="HBoxContainer" parent="." unique_id=547431793]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="info" type="PanelContainer" parent="main_container" unique_id=883973479]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_feb5d")
+
+[node name="gameplay" type="PanelContainer" parent="main_container" unique_id=2061067951]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+theme_override_styles/panel = SubResource("StyleBoxFlat_e2o6t")
+
+[node name="margin" type="MarginContainer" parent="main_container/gameplay" unique_id=2113451754]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="player_hand" type="HBoxContainer" parent="main_container/gameplay/margin" unique_id=1612245847]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+alignment = 1
